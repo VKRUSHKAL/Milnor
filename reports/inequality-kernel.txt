@@ -1,0 +1,10 @@
+Lean 4.33.1. Reading marked.ndjson.
+75535 declarations. Axioms agree with Lean Init: #[propext, Classical.choice, Quot.sound]
+All 47 stages occur in the proof and are absent from the statement alone.
+The 866 additional names in the export are recursors for referenced inductive types.
+Replaying all declarations in an empty Lean kernel environment. This may take several minutes.
+Matched the three statements, 23 input definitions and 22 stages and moves to the source reference.
+Checked MarkedEnds.bound_for_smoothing with 74669 reachable declarations.
+Reached all 47 required stages from the smooth movie to the marked-end count and Euler estimate.
+Control passed. The same proof was rejected for w − r + 2 ≤ 2g.
+PASS. Checked the marked-end proof of w − r + 1 ≤ 2g for smooth embedded fillings and arbitrary boundary diagrams.

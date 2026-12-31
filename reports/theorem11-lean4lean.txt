@@ -1,0 +1,10 @@
+[anonymous]:thmDecl HasFTaylorSeriesUpToOn.comp: lean4lean took 1062
+[anonymous]:thmDecl MeasureTheory.hasFDerivAt_convolution_right_with_param: lean4lean took 1062
+[anonymous]:thmDecl _private.Positive.ReturnMap.0.ReturnMap.drawn: lean4lean took 1424
+[anonymous]:thmDecl Surface.doubleFlip._proof_2: lean4lean took 1266
+[anonymous]:thmDecl ContinuousMultilinearMap.hasFTaylorSeriesUpTo_iteratedFDeriv: lean4lean took 1120
+[anonymous]:thmDecl SphereDegree.det_eq_one_of_homotopy_continuousOn: lean4lean took 1051
+[anonymous]:thmDecl Surface.hasHandle_double: lean4lean took 1258
+[anonymous]:thmDecl ReturnMap.shape: lean4lean took 1390
+[anonymous]:thmDecl Diagram.PlaneDiagram.exists_numberedIsotopic_straight: lean4lean took 1094
+checked 76853 declarations

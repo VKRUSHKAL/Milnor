@@ -1,0 +1,10 @@
+name = "markedReplay"
+defaultTargets = ["verifyGenus"]
+
+[[lean_lib]]
+name = "Export"
+roots = ["Export.Parse","Export.Claims"]
+
+[[lean_exe]]
+name = "verifyGenus"
+root = "Main"

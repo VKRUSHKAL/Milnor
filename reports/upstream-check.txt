@@ -1,0 +1,6 @@
+878 Canon source files verified against the inventory
+873 byte-identical upstream sources, 2 import-only edits.
+Three documented patches verified. CutEuler is a local adaptation.
+All 878 upstream object IDs agree with Git commit 4934c65b02a1a91fbdcd7ddc4a69bfd1e335ccbf
+Five original legal and attribution files verified at that commit.
+140 project sources, references and configuration files match the inventory

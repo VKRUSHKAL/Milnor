@@ -1,0 +1,170 @@
+% !TeX program = xelatex
+% Typeset with XeLaTeX. The text is self-contained.
+% The Lean excerpt below comes from Theorem11.lean, namespace MarkedEnds.
+% Use the fonts P052 (or TeX Gyre Pagella), Liberation Sans (or TeX Gyre Heros)
+% and DejaVu Sans Mono. All mathematical statements refer to the enclosed source.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=0.92in,right=0.92in,top=0.96in,bottom=0.95in,
+            headheight=23pt,headsep=14pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[no-math]{fontspec}
+\IfFontExistsTF{P052}{\setmainfont{P052}[BoldFont=P052-Bold,ItalicFont=P052-Italic,BoldItalicFont=P052-BoldItalic]}{\setmainfont{TeX Gyre Pagella}}
+\IfFontExistsTF{Liberation Sans}{\setsansfont{Liberation Sans}}{\setsansfont{TeX Gyre Heros}}
+\setmonofont{DejaVu Sans Mono}[Scale=0.836,Ligatures=NoCommon]
+\usepackage{fancyvrb,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{16344B}
+\definecolor{sea}{HTML}{036360}
+\definecolor{muted}{HTML}{44596A}
+\definecolor{rulegray}{HTML}{A9C6C7}
+\definecolor{body}{HTML}{182632}
+\usepackage[unicode,colorlinks=true,urlcolor=sea,linkcolor=sea,
+ pdftitle={The slice genus bound in Lean},pdfsubject={A guide to Theorem 1.1}]{hyperref}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\hyphenpenalty=6000
+\widowpenalty=10000
+\clubpenalty=10000
+\newcommand{\ttl}[1]{{\fontsize{24}{28}\selectfont\bfseries\color{ink}#1\par}\nobreak}
+\newcommand{\hd}[1]{\par\addvspace{10pt}{\sffamily\bfseries\fontsize{13}{15}\selectfont\color{sea}#1\par}\nobreak}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{ink}#1}\enspace}
+\newcommand{\code}[1]{{\color{ink}\texttt{#1}}}
+\newcommand{\sourcecredit}{\href{https://github.com/formal-math-library/quantum-topology/tree/4934c65b02a1a91fbdcd7ddc4a69bfd1e335ccbf}{\emph{Quantum topology in Lean}}}
+\newcommand{\filehead}{\sffamily\fontsize{9}{11}\selectfont}
+\ifdefined\ExternalRunningHeads
+  \pagestyle{empty}
+\else
+  \pagestyle{fancy}
+  \fancyhf{}
+  \fancyhead[L]{\filehead\color{sea}\bfseries THEOREM 1.1\quad / \quad SLICE GENUS}
+  \fancyhead[R]{\filehead\color{muted}\ifnum\value{page}=1 Mathematical statement\else Formal statement and proof\fi}
+  \fancyfoot[L]{\filehead\color{muted}Lean 4.33.1\quad / \quad\texttt{MarkedEnds.theorem\_1\_1}}
+  \fancyfoot[R]{\filehead\color{sea}\bfseries\thepage\quad / \quad 2}
+  \renewcommand{\headrule}{\hbox to\headwidth{\color{sea}\leaders\hrule height .55pt\hfill}}
+  \renewcommand{\footrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .4pt\hfill}}
+\fi
+
+\begin{document}
+\raggedbottom
+\color{body}
+\fontsize{11.5}{14.8}\selectfont
+\pdfbookmark[1]{Mathematical statement}{statement}
+\ttl{The slice genus bound in Lean}
+{\color{muted}A guide to Theorem~1.1 in Vyacheslav Krushkal's \emph{A geometric approach to the Milnor conjecture}.\par}
+\vspace{3pt}
+
+Let $K\subset S^3=\partial B^4$ be a smooth knot. Fix any oriented diagram $D$ of $K$.
+Write $w$ for its writhe and $r$ for the number of circles obtained by the oriented
+Seifert smoothing. Let $g_3(K)$ denote the Seifert genus and $g_4(K)$ the smooth slice genus.
+
+\tagline{(i) The bound.}For every smooth, compact, connected, oriented surface $F$
+properly embedded in $B^4$ with $\partial F=K$,
+\[
+              \displaystyle 2g(F)\ \geq\ w-r+1 .
+\]
+
+\tagline{(ii) Positive diagrams.}If every crossing of $D$ is positive, Seifert's construction
+gives a surface $S$ in $S^3$ with boundary $K$. Every realization of this construction satisfies
+\[
+                   g(S)=g_3(K)=g_4(K)=\frac{w-r+1}{2}.
+\]
+Lean also proves the existence of a smooth filling of genus $g_4(K)$.
+
+\hd{The hypotheses on the surface and the diagram}
+Once $K$ is fixed, $D$ and $F$ may be chosen independently. No projection of
+$F$ inducing $D$ is required. The proof constructs a movie from the given $F$.
+
+\tagline{The surface.}\code{Knot.IsSliceSurface K F g} is a condition on a subset $F\subset\mathbb R^4$.
+Smooth ambient charts straighten the pair $(B^4,F)$ locally, with $F$ transverse
+to $S^3$ and $F\cap S^3=K$. The type $(g,1,0)$ specifies a compact connected
+orientable surface of genus $g$ with one boundary circle and no punctures.
+Either orientation of $K$ extends over $F$. The separate inequality
+\code{proper\_signed\_bound} allows tangency at the boundary.
+
+\tagline{The diagram.}The hypothesis \code{P.IsDiagramOfSphere o K} requires a regular
+plane diagram of a representative isotopic to $K$, with code $P$ and orientation $o$.
+A crossing is positive when the projected tangents, overstrand first, form a positive
+basis of the plane. Smoothing joins incoming to outgoing rays. A crossingless
+diagram contributes one circle.
+
+\tagline{A check on the definitions.}In a second description, two regular equations define
+the surface locally in the ball, and a parametrized space curve gives the diagram.
+\code{SignedInputs.inputs\_iff} proves equivalence for the same $F,g,w,r$ without
+using the genus bound.
+
+\hd{Why the minimum is attained}
+For a diagram with $c$ crossings, \code{Canonical.BuiltFrom} specifies $r$ disks and
+$c$ half-twisted bands. It places no condition on genus. The construction gives
+$1-2g(S)=r-c$. Pushing the interior of $S$ into $B^4$ preserves genus. When
+$c=w$, the resulting filling attains the bound in (i).
+
+\tagline{The Milnor conjecture.}For coprime $p,q>0$, the standard positive $p$-strand
+diagram of $T_{p,q}$ has $w=q(p-1)$ and $r=p$. Hence (ii) gives
+$2g_4(T_{p,q})=(p-1)(q-1)$. The paper deduces this formula from Theorem~1.1.
+The Lean declaration on page~2 ends with (ii).
+
+\newpage
+\fontsize{11.35}{14.4}\selectfont
+\pdfbookmark[1]{Formal statement and proof}{formal}
+\ttl{Reading the formal statement}
+In \code{Theorem11.lean}, the namespace is \code{MarkedEnds}. The parameters $K$, $P$
+and $o$ are the knot, the diagram code and its orientation. Here is the declaration
+with the proof omitted.
+\begingroup\renewcommand{\FancyVerbVspace}{4pt}
+\begin{Verbatim}[fontsize=\normalsize,formatcom=\color{ink},frame=lines,framerule=0.45pt,
+                 rulecolor=\color{rulegray},framesep=6pt,baselinestretch=0.95]
+variable {K : Canonical.SphereKnot} {P : PD} {o : P.Orientation}
+theorem theorem_1_1 (diagram : P.IsDiagramOfSphere o K) :
+    (∀ (F : Set (EuclideanSpace ℝ (Fin 4))) (g : ℕ), Knot.IsSliceSurface K F g →
+      P.writhe o - (P.numCircles (seifert o) : ℤ) + 1 ≤ 2 * (g : ℤ)) ∧
+    (P.IsPositive o →
+      (∃ S, IsCanonical o K S) ∧
+      (∀ S, IsCanonical o K S →
+        Knot.IsSeifertSurface K S ∧ Surface.IsOfType S (Knot.sliceGenus K) 1 0) ∧
+      (∃ F, Knot.IsSliceSurface K F (Knot.sliceGenus K)) ∧
+      Knot.genus K = Knot.sliceGenus K ∧
+      2 * (Knot.sliceGenus K : ℤ) = P.writhe o - (P.numCircles (seifert o) : ℤ) + 1)
+\end{Verbatim}
+\endgroup
+Clause (i) quantifies over $F$ and $g$, with subtraction in $\mathbb Z$. Only (ii) assumes
+\code{P.IsPositive o}. It supplies a Seifert surface in $S^3$ and a minimizing filling
+in $B^4$. One may even fix the original plane drawing, by \code{positive\_at\_projection}.
+
+\hd{The geometric argument in Lean}
+\tagline{From the surface to a movie.}Morse slicing of the given filling with one disk
+removed gives a movie from a crossingless circle to a diagram of $K$. Reidemeister
+moves take the final diagram to the chosen $D$. A type~III move encodes the local
+picture at a triple point.
+
+\tagline{Eliminating closed components.}Fix the boundary arrows and count compatible
+pairs of resolutions and arrow assignments. With the arrows fixed, the marked-end
+argument of Lemma~4.7 gives an even count whenever a double curve is free.
+Since $F$ is connected there is just one pair with no free curve.
+Now fix a compatible resolution. If it has $q$ closed components, the arrows can
+be chosen in $2^q$ ways. Since the total is odd, some resolution has no closed components.
+The Euler estimate for its pieces gives
+\[
+           1-2g(F)+w\ \leq\ \#\{\text{components}\}\ \leq\ r .
+\]
+
+\tagline{Scope.}The formal proof constructs a movie for each $F$. Theorem~1.2 asks
+for a resolution of \emph{each prescribed projection} of $F$, supported in an
+arbitrarily small neighborhood of its singular set. That stronger assertion is
+outside this verification.
+
+\hd{Checking the statement and proof}
+{\fontsize{10.5}{13.1}\selectfont
+Lean checks the proof of the displayed proposition. To judge whether the definitions
+capture the geometry of the paper, start with \code{AUDIT.md}. For a local check, follow
+\code{README.md} and run \mbox{\code{bash verify.sh}} in the project directory. The script prints the
+statement and its axioms. For Theorem~1.1 these are \code{propext}, \code{Classical.choice}
+and \code{Quot.sound}.
+
+The formalization uses Mathlib and parts of \sourcecredit, led by David Jordan
+and Shayne Longpre. See \code{PROVENANCE.md} for sources and credits.\par}
+\end{document}

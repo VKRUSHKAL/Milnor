@@ -1,0 +1,50 @@
+theorem MarkedEnds.genus_bound :
+  forall {D : Diagram.PD} {o : Diagram.PD.Orientation D}
+    {K :
+      Knot.Link (modelWithCornersSelf Real (EuclideanSpace Real (Fin (OfNat.ofNat 3))))
+        (Set.Elem (Metric.sphere (OfNat.ofNat 0) (OfNat.ofNat 1))) (OfNat.ofNat 1)}
+    {F : Set (EuclideanSpace Real (Fin (OfNat.ofNat 4)))} {g : Nat},
+  Knot.IsSliceSurface K F g → Diagram.PD.IsDiagramOfSphere D o K → LE.le
+    (HAdd.hAdd
+      (HSub.hSub (Diagram.PD.writhe D o)
+        (Nat.cast (Diagram.PD.numCircles D (MarkedEnds.seifert o)))) (OfNat.ofNat 1))
+    (HMul.hMul (OfNat.ofNat 2) (Nat.cast g)) :=
+  _
+
+def MarkedEnds.seifert :
+  forall {D : Diagram.PD}, Diagram.PD.Orientation D → Diagram.PD.State D :=
+  fun {D : Diagram.PD} (o : Diagram.PD.Orientation D) =>
+  Positive.planar D (Positive.oriented o (OfNat.ofNat 0))
+
+theorem MarkedEnds.seifert_iff :
+  forall {D : Diagram.PD} (o : Diagram.PD.Orientation D) (s : Diagram.PD.State D),
+  Iff
+    (forall (d : Diagram.PD.Dart D),
+    Eq (Diagram.PD.Orientation.out o (Diagram.PD.smooth D s d))
+      (Bool.not (Diagram.PD.Orientation.out o d))) (Eq s (MarkedEnds.seifert o)) :=
+  _
+
+theorem MarkedEnds.bound_for_smoothing :
+  forall {D : Diagram.PD} {o : Diagram.PD.Orientation D}
+    {K :
+      Knot.Link (modelWithCornersSelf Real (EuclideanSpace Real (Fin (OfNat.ofNat 3))))
+        (Set.Elem (Metric.sphere (OfNat.ofNat 0) (OfNat.ofNat 1))) (OfNat.ofNat 1)}
+    {F : Set (EuclideanSpace Real (Fin (OfNat.ofNat 4)))} {g : Nat},
+  Knot.IsSliceSurface K F g → Diagram.PD.IsDiagramOfSphere D o K → (forall (s :
+      Diagram.PD.State D),
+  (forall (d : Diagram.PD.Dart D),
+    Eq (Diagram.PD.Orientation.out o (Diagram.PD.smooth D s d))
+      (Bool.not (Diagram.PD.Orientation.out o d))) →
+  LE.le
+    (HAdd.hAdd (HSub.hSub (Diagram.PD.writhe D o) (Nat.cast (Diagram.PD.numCircles D s)))
+      (OfNat.ofNat 1)) (HMul.hMul (OfNat.ofNat 2) (Nat.cast g))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 75535 declarations with no errors

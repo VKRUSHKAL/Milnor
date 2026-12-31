@@ -1,0 +1,350 @@
+878 Canon source files verified against the inventory
+873 byte-identical upstream sources, 2 import-only edits.
+Three documented patches verified. CutEuler is a local adaptation.
+140 project sources, references and configuration files match the inventory
+ℹ [1183/1228] Replayed ParityComparison
+info: ParityComparison.lean:379:0: 'ParityComparison.Chain.even_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ParityComparison.lean:380:0: 'ParityComparison.Chain.marked_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ParityComparison.lean:381:0: 'ParityComparison.Chain.boundary_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ParityComparison.lean:382:0: 'ParityComparison.Chain.augmentation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ParityComparison.lean:383:0: 'ParityComparison.odd_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ParityComparison.lean:384:0: 'ParityComparison.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3490/3595] Replayed Canon.Lemmas.Manifold.Morse.Basic
+warning: Canon/Lemmas/Manifold/Morse/Basic.lean:84:20: This simp argument is unused:
+  hmd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hcrit, hdf, hH, ne_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Canon/Lemmas/Manifold/Morse/Basic.lean:84:25: This simp argument is unused:
+  hdf
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hcrit, hmd, hH, ne_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [3832/3873] Replayed Canon.Lemmas.Brouwer.FixedPoint
+warning: Canon/Lemmas/Brouwer/FixedPoint.lean:145:0: automatically included section variable(s) unused in theorem `Brouwer.det_one_add_smul_ne_zero`:
+  [FiniteDimensional ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ℹ [4397/4431] Replayed MarkedEnds
+info: MarkedEnds.lean:86:0: MarkedEnds.genus_bound {D : PD} {o : D.Orientation} {K : Knot.Link (𝓡 3) (↑(Metric.sphere 0 1)) 1}
+  {F : Set (EuclideanSpace ℝ (Fin 4))} {g : ℕ} (surface : Knot.IsSliceSurface K F g)
+  (diagram : D.IsDiagramOfSphere o K) : D.writhe o - ↑(D.numCircles (seifert o)) + 1 ≤ 2 * ↑g
+info: MarkedEnds.lean:87:0: MarkedEnds.bound_for_smoothing {D : PD} {o : D.Orientation} {K : Knot.Link (𝓡 3) (↑(Metric.sphere 0 1)) 1}
+  {F : Set (EuclideanSpace ℝ (Fin 4))} {g : ℕ} (surface : Knot.IsSliceSurface K F g) (diagram : D.IsDiagramOfSphere o K)
+  (s : D.State) (hs : ∀ (d : D.Dart), o.out (D.smooth s d) = !o.out d) : D.writhe o - ↑(D.numCircles s) + 1 ≤ 2 * ↑g
+info: MarkedEnds.lean:88:0: 'MarkedEnds.genus_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MarkedEnds.lean:89:0: 'MarkedEnds.bound_for_smoothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4415/4431] Replayed Correspondence.SignedInputs
+info: Correspondence/SignedInputs.lean:134:0: 'SignedInputs.inputs_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Correspondence/SignedInputs.lean:135:0: 'SignedInputs.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4422/4431] Replayed Correspondence.Statements
+info: Correspondence/Statements.lean:41:0: 'SignedInputs.code_iff_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Correspondence/Statements.lean:42:0: 'SignedInputs.signed_iff_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4423/4431] Replayed Correspondence.Application
+info: Correspondence/Application.lean:57:0: 'MarkedEnds.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Correspondence/Application.lean:58:0: 'MarkedEnds.signed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Correspondence/Application.lean:59:0: 'MarkedEnds.proper_signed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Correspondence/Application.lean:60:0: 'MarkedEnds.positive_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Correspondence/Application.lean:61:0: 'MarkedEnds.proper_positive_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4424/4431] Replayed Correspondence.Curve
+info: Correspondence/Curve.lean:41:0: MarkedEnds.on_curve {L : Knot.Link 𝓘(ℝ, E3) E3 1} {D : PlaneDiagram 1} (projection : D.IsProjectionOf L) (F : Set E4)
+  (g : ℕ) (smooth : Proper F) (type : Genus F g) (boundary : Boundary F (L.toFun 0)) :
+  D.crossings.Finite ∧
+    Finite (SeifertCircles D) ∧
+      ↑{p | p ∈ D.crossings ∧ D.localWrithe p = 1}.ncard - ↑{p | p ∈ D.crossings ∧ D.localWrithe p = -1}.ncard -
+            ↑(Nat.card (SeifertCircles D)) +
+          1 ≤
+        2 * ↑g
+info: Correspondence/Curve.lean:42:0: 'MarkedEnds.on_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4428/4431] Replayed Correspondence
+info: Correspondence.lean:12:0: 'SurfaceCheck.filling_iff_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Correspondence.lean:13:0: 'SignedInputs.inputs_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Correspondence.lean:14:0: 'SignedInputs.code_iff_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Correspondence.lean:15:0: 'SignedInputs.signed_iff_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Correspondence.lean:16:0: 'OrientationCheck.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Correspondence.lean:17:0: 'OrientationCheck.boundary_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Correspondence.lean:18:0: 'OrientationCheck.outside_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Correspondence.lean:19:0: 'MarkedEnds.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Correspondence.lean:20:0: 'MarkedEnds.proper_signed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4536/4565] Replayed Witness
+info: Witness.lean:28:0: 'joint_hypotheses_are_satisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Witness.lean:49:0: 'coordinate_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4538/4565] Replayed Consequence
+info: Consequence.lean:52:0: 'MarkedEnds.least_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Consequence.lean:53:0: 'MarkedEnds.slice_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Consequence.lean:54:0: 'MarkedEnds.positive_minimal_of_euler' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4641/4643] Replayed Canonical
+info: Canonical.lean:87:0: 'MarkedEnds.Canonical.exists_for_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Canonical.lean:88:0: 'MarkedEnds.Canonical.type_and_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [4642/4643] Replayed Theorem11
+info: Theorem11.lean:102:0: MarkedEnds.theorem_1_1 {K : Canonical.SphereKnot} {P : PD} {o : P.Orientation} (diagram : P.IsDiagramOfSphere o K) :
+  (∀ (F : Set (EuclideanSpace ℝ (Fin 4))) (g : ℕ),
+      Knot.IsSliceSurface K F g → P.writhe o - ↑(P.numCircles (seifert o)) + 1 ≤ 2 * ↑g) ∧
+    (P.IsPositive o →
+      (∃ S, IsCanonical o K S) ∧
+        (∀ (S : Set ↑Canonical.Sphere),
+            IsCanonical o K S → Knot.IsSeifertSurface K S ∧ Surface.IsOfType (↑S) (Knot.sliceGenus K) 1 0) ∧
+          (∃ F, Knot.IsSliceSurface K F (Knot.sliceGenus K)) ∧
+            Knot.genus K = Knot.sliceGenus K ∧ 2 * ↑(Knot.sliceGenus K) = P.writhe o - ↑(P.numCircles (seifert o)) + 1)
+info: Theorem11.lean:103:0: 'MarkedEnds.same_resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theorem11.lean:104:0: 'MarkedEnds.canonical_minimizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theorem11.lean:105:0: 'MarkedEnds.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theorem11.lean:106:0: 'MarkedEnds.positive_at_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (4643 jobs).
+mathlib            0df444a360eaa60ab8c11dca51a86af692955474
+plausible          b7eb3304aeae834b12dda98993a37f6a41f6f0bb
+LeanSearchClient   5f4d51b81cbd3f6b32b156bfad9056621a040404
+importGraph        16f02aa7642864af59f1ff0e384a015994db9118
+proofwidgets       4be2e3d5087eeb272cf5a8853b8f9dd025ef5957
+aesop              3448c0bcc5ce01b2d1546e483ec3620e32df3d0e
+Qq                 92c15be17b7caf78c2ad767ec40f89052d908d81
+batteries          4488d40d070b9700d4d5a6aa342f0d40c31b2a2d
+Cli                6130a47896ce867c6a4a55373441e59e565bad0f
+Verified 9 package revisions and tracked files.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+MarkedEnds.genus_bound {D : PD} {o : D.Orientation} {K : Knot.Link (𝓡 3) (↑(Metric.sphere 0 1)) 1}
+  {F : Set (EuclideanSpace ℝ (Fin 4))} {g : ℕ} (surface : Knot.IsSliceSurface K F g)
+  (diagram : D.IsDiagramOfSphere o K) : D.writhe o - ↑(D.numCircles (MarkedEnds.seifert o)) + 1 ≤ 2 * ↑g
+MarkedEnds.theorem_1_1 {K : MarkedEnds.Canonical.SphereKnot} {P : PD} {o : P.Orientation}
+  (diagram : P.IsDiagramOfSphere o K) :
+  (∀ (F : Set (EuclideanSpace ℝ (Fin 4))) (g : ℕ),
+      Knot.IsSliceSurface K F g → P.writhe o - ↑(P.numCircles (MarkedEnds.seifert o)) + 1 ≤ 2 * ↑g) ∧
+    (P.IsPositive o →
+      (∃ S, MarkedEnds.IsCanonical o K S) ∧
+        (∀ (S : Set ↑MarkedEnds.Canonical.Sphere),
+            MarkedEnds.IsCanonical o K S → Knot.IsSeifertSurface K S ∧ Surface.IsOfType (↑S) (Knot.sliceGenus K) 1 0) ∧
+          (∃ F, Knot.IsSliceSurface K F (Knot.sliceGenus K)) ∧
+            Knot.genus K = Knot.sliceGenus K ∧
+              2 * ↑(Knot.sliceGenus K) = P.writhe o - ↑(P.numCircles (MarkedEnds.seifert o)) + 1)
+MarkedEnds.positive_at_projection {K : MarkedEnds.Canonical.SphereKnot} {P : PD} {o : P.Orientation}
+  {D : PlaneDiagram 1} {L : MarkedEnds.Canonical.SpaceKnot} (k : Knot.Link.IsotopicB K (Knot.Link.toSphere L))
+  (mark : P.Presents o D) (d : D.IsDiagramOf L) (pos : P.IsPositive o) :
+  (∃ S, MarkedEnds.Canonical.ForProjection o D K S) ∧
+    ∀ (S : Set ↑MarkedEnds.Canonical.Sphere),
+      MarkedEnds.Canonical.ForProjection o D K S →
+        Knot.IsSeifertSurface K S ∧ Surface.IsOfType (↑S) (Knot.sliceGenus K) 1 0
+MarkedEnds.exact_iff :
+  (∀ {D : PD} {o : D.Orientation} {K : Knot.Link (𝓡 3) (↑Specification.S3) 1} {F : Set Specification.E4} {g : ℕ},
+      Knot.IsSliceSurface K F g →
+        D.IsDiagramOfSphere o K → D.writhe o - ↑(D.numCircles (MarkedEnds.seifert o)) + 1 ≤ 2 * ↑g) ↔
+    Specification.SignedBound
+SignedInputs.inputs_iff {F : Set Specification.E4} {g r : ℕ} {w : ℤ} :
+  (Specification.Embedded F ∧
+      Specification.Genus F g ∧
+        ∃ γ,
+          Specification.RegularProjection γ ∧
+            Specification.Boundary F γ ∧
+              Specification.writhe γ = w ∧ Nat.card (Specification.Circles (Specification.plane γ)) = r) ↔
+    ∃ K,
+      Knot.IsSliceSurface K F g ∧
+        ∃ P o, P.IsDiagramOfSphere o K ∧ P.writhe o = w ∧ P.numCircles (SignCheck.signState o) = r
+SurfaceCheck.filling_iff_rank {K : Knot.Link (𝓡 3) (↑(Metric.sphere 0 1)) 1} {S : Set GeometricCheck.R4} {g : ℕ} :
+  Knot.IsSliceSurface K S g ↔
+    IsCompact S ∧
+      IsConnected S ∧
+        GeometricCheck.Neat S ∧
+          (S ∩ Metric.sphere 0 1 = Set.range fun t => ↑(K.toFun 0 t)) ∧
+            SurfaceCheck.Orientable S ∧ Module.finrank ℤ (Bruschlinsky.H1 ↑S) = 2 * g
+coordinate_witness :
+  ∃ F g γ,
+    Specification.Embedded F ∧
+      Specification.Genus F g ∧
+        Specification.RegularProjection γ ∧
+          Specification.Boundary F γ ∧
+            Specification.writhe γ = 3 ∧ Nat.card (Specification.Circles (Specification.plane γ)) = 2
+def Specification.SignedBound : Prop :=
+∀ (γ : ℝ → Specification.E3),
+  Specification.RegularProjection γ →
+    ∀ (F : Set Specification.E4) (g : ℕ),
+      Specification.Embedded F → Specification.Genus F g → Specification.Boundary F γ → Specification.Conclusion γ g
+def Specification.ProperSignedBound : Prop :=
+∀ (γ : ℝ → Specification.E3),
+  Specification.RegularProjection γ →
+    ∀ (F : Set Specification.E4) (g : ℕ),
+      Specification.Proper F → Specification.Genus F g → Specification.Boundary F γ → Specification.Conclusion γ g
+def Specification.Conclusion : (ℝ → Specification.E3) → ℕ → Prop :=
+fun γ g =>
+  (Specification.crossings (Specification.plane γ)).Finite ∧
+    Finite (Specification.Circles (Specification.plane γ)) ∧
+      Specification.writhe γ - ↑(Nat.card (Specification.Circles (Specification.plane γ))) + 1 ≤ 2 * ↑g
+def MarkedEnds.Canonical.BuiltFrom : {P : PD} →
+  P.Orientation → PlaneDiagram 1 → MarkedEnds.Canonical.SphereKnot → Set ↑MarkedEnds.Canonical.Sphere → Prop :=
+fun {P} o D K S =>
+  ∃ par step l cup L H,
+    Knot.SeifertAlgorithm.IsLayout o D par step l ∧
+      D.IsProjectionOf L ∧
+        Knot.Link.carrier L =
+            (Knot.SeifertAlgorithm.layoutPicture o D par step l Knot.SeifertAlgorithm.bandModel).edge
+              Knot.SeifertAlgorithm.bandModel ∧
+          Knot.SeifertAlgorithm.IsCupSystem
+              (Knot.SeifertAlgorithm.layoutPicture o D par step l Knot.SeifertAlgorithm.bandModel).circle cup ∧
+            (ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ↑⊤ fun p => (H p.1) p.2) ∧
+              H 0 = Diffeomorph.refl (𝓡 3) ↑MarkedEnds.Canonical.Sphere ↑⊤ ∧
+                (Knot.Link.toSphere L).mapDiffeo (H 1) = K ∧
+                  S =
+                    ⇑(H 1) ''
+                      Knot.stereoInv ''
+                        (Knot.SeifertAlgorithm.layoutPicture o D par step l Knot.SeifertAlgorithm.bandModel).surface
+                          Knot.SeifertAlgorithm.bandModel cup
+MarkedEnds.genus_bound   [propext, Classical.choice, Quot.sound]
+MarkedEnds.bound_for_smoothing   [propext, Classical.choice, Quot.sound]
+MarkedEnds.positive_bound   [propext, Classical.choice, Quot.sound]
+MarkedEnds.theorem_1_1   [propext, Classical.choice, Quot.sound]
+MarkedEnds.same_resolution   [propext, Classical.choice, Quot.sound]
+MarkedEnds.Canonical.exists_for_projection   [propext, Classical.choice, Quot.sound]
+MarkedEnds.Canonical.type_and_count   [propext, Classical.choice, Quot.sound]
+MarkedEnds.positive_at_projection   [propext, Classical.choice, Quot.sound]
+MarkedEnds.canonical_minimizes   [propext, Classical.choice, Quot.sound]
+MarkedEnds.genus_of_canonical   [propext, Classical.choice, Quot.sound]
+MarkedEnds.least_attained   [propext, Classical.choice, Quot.sound]
+MarkedEnds.slice_bound   [propext, Classical.choice, Quot.sound]
+SurfaceCheck.filling_iff_rank   [propext, Classical.choice, Quot.sound]
+SurfaceCheck.neat_iff_regular   [propext, Classical.choice, Quot.sound]
+DoubleCheck.genus_iff   [propext, Classical.choice, Quot.sound]
+StatementCheck.ambient_iff   [propext, Classical.choice, Quot.sound]
+BoundaryPush.approximate   [propext, Classical.choice, Quot.sound]
+BoundaryPush.attainable   [propext, Classical.choice, Quot.sound]
+OrientationCheck.positive   [propext, Classical.choice, Quot.sound]
+OrientationCheck.boundary_frame   [propext, Classical.choice, Quot.sound]
+OrientationCheck.outside_end   [propext, Classical.choice, Quot.sound]
+SignedInputs.inputs_iff   [propext, Classical.choice, Quot.sound]
+SignedInputs.finite   [propext, Classical.choice, Quot.sound]
+SignedInputs.code_iff_signed   [propext, Classical.choice, Quot.sound]
+SignedInputs.signed_iff_proper   [propext, Classical.choice, Quot.sound]
+MarkedEnds.exact_iff   [propext, Classical.choice, Quot.sound]
+MarkedEnds.signed_bound   [propext, Classical.choice, Quot.sound]
+MarkedEnds.proper_signed_bound   [propext, Classical.choice, Quot.sound]
+MarkedEnds.proper_positive_bound   [propext, Classical.choice, Quot.sound]
+MarkedEnds.on_curve   [propext, Classical.choice, Quot.sound]
+SignCheck.signed_iff   [propext, Classical.choice, Quot.sound]
+Positive.Triple.Inspection.row_sizes   [propext, Classical.choice, Quot.sound]
+Tetrahedron.rows   [propext, Classical.choice, Quot.sound]
+Tetrahedron.circles   [propext, Classical.choice, Quot.sound]
+ParityComparison.Chain.marked_count   [propext, Classical.choice, Quot.sound]
+ParityComparison.Chain.even_fibre   [propext, Classical.choice, Quot.sound]
+ParityComparison.odd_good   [propext, Classical.choice, Quot.sound]
+joint_hypotheses_are_satisfiable   [propext, Classical.choice, Quot.sound]
+coordinate_witness   [propext, Classical.choice, Quot.sound]
+Axiom audit passed for 39 declarations.
+Project declarations 1362, Canon declarations 8226, direct references 2543.
+Root: MarkedEnds.genus_bound. Reachable constants: 74666.
+Axioms: #[propext, Classical.choice, Quot.sound]
+Used   Knot.IsSliceSurface.exists_planeMovie
+Used   Diagram.numberedEquivalent_of_isotopic
+Used   Positive.plane_film
+Used   Positive.Frame.track
+Used   TripleLink.allowed_iff
+Used   TripleLink.circuit_count
+Used   ReturnMap.shape
+Used   ReturnMap.score_zero
+Used   Positive.SaddlePath.Partners.onDisk
+Used   Positive.SaddlePath.pastePartners
+Used   Positive.Resolution.Built.wired
+Used   Positive.Resolution.Wiring.exchange
+Used   Positive.SaddlePath.erase_other
+Used   Positive.SaddlePath.lower
+Used   Positive.SaddlePath.raise
+Used   ParityComparison.Chain.unmark
+Used   ParityComparison.Chain.marked_count
+Used   ParityComparison.Chain.cancel
+Used   ParityComparison.Chain.even_fibre
+Used   ParityComparison.Chain.even_ordinary
+Used   ParityComparison.ordinary
+Used   ParityComparison.fixed_arrows
+Used   ParityComparison.count_by_arrows
+Used   Positive.Resolution.independentFlips
+Used   Positive.Resolution.number_fixed_boundary
+Used   ParityComparison.count_by_state
+Used   ParityComparison.odd_good
+Used   ParityComparison.estimate
+Used   Positive.Resolution.Reaches.estimate
+Used   Positive.Resolution.Built.euler_components
+Used   Positive.count_fits
+Used   MarkedEnds.genus_bound
+Unused sorryAx
+Unused Positive.SaddlePath.exchange_spec
+Unused Positive.SaddlePath.orbit
+Unused Positive.SaddlePath.Simple.earliest
+Unused Positive.Resolution.Wiring.path
+Unused Positive.Resolution.Wiring.swapEnds
+Unused Positive.Resolution.Wiring.turn
+Unused Positive.Resolution.flipClosed
+Unused Positive.Resolution.Built.by_walk
+Unused Positive.Resolution.Walked.bound
+Unused Positive.positive_genus_bound
+Unused DiagramBound.surface_path
+Unused DiagramBound.genus_bound
+Unused ParityComparison.Chain.boundary_eq
+Unused ParityComparison.Chain.augmentation
+Dependency checks passed.
+Project declarations 1394, Canon declarations 10594, direct references 2809.
+Root: MarkedEnds.theorem_1_1. Reachable constants: 78489.
+Axioms: #[propext, Classical.choice, Quot.sound]
+Used   Knot.IsSliceSurface.exists_planeMovie
+Used   Diagram.numberedEquivalent_of_isotopic
+Used   Positive.plane_film
+Used   Positive.Frame.track
+Used   TripleLink.allowed_iff
+Used   TripleLink.circuit_count
+Used   ReturnMap.shape
+Used   ReturnMap.score_zero
+Used   Positive.SaddlePath.Partners.onDisk
+Used   Positive.SaddlePath.pastePartners
+Used   Positive.Resolution.Built.wired
+Used   Positive.Resolution.Wiring.exchange
+Used   Positive.SaddlePath.erase_other
+Used   Positive.SaddlePath.lower
+Used   Positive.SaddlePath.raise
+Used   ParityComparison.Chain.unmark
+Used   ParityComparison.Chain.marked_count
+Used   ParityComparison.Chain.cancel
+Used   ParityComparison.Chain.even_fibre
+Used   ParityComparison.Chain.even_ordinary
+Used   ParityComparison.ordinary
+Used   ParityComparison.fixed_arrows
+Used   ParityComparison.count_by_arrows
+Used   Positive.Resolution.independentFlips
+Used   Positive.Resolution.number_fixed_boundary
+Used   ParityComparison.count_by_state
+Used   ParityComparison.odd_good
+Used   ParityComparison.estimate
+Used   Positive.Resolution.Reaches.estimate
+Used   Positive.Resolution.Built.euler_components
+Used   Positive.count_fits
+Used   MarkedEnds.seifert_iff
+Used   MarkedEnds.genus_bound
+Used   MarkedEnds.same_resolution
+Used   MarkedEnds.Canonical.exists_for_projection
+Used   MarkedEnds.Canonical.type_and_count
+Used   MarkedEnds.canonical_minimizes
+Used   MarkedEnds.positive_minimal_of_euler
+Used   Knot.SeifertAlgorithm.exists_isLayout
+Used   Knot.SeifertAlgorithm.IsLayout.exists_link
+Used   Knot.SeifertAlgorithm.SeifertPicture.IsValid.exists_isCupSystem
+Used   Knot.SeifertAlgorithm.SeifertPicture.IsValid.isSeifertSurface_surface
+Used   Knot.SeifertAlgorithm.SeifertPicture.IsValid.exists_isOfType_surface
+Used   Knot.IsSeifertSurface.exists_isSliceSurface
+Used   Manifold.PushIn.exists_pushed_surface
+Unused sorryAx
+Unused Positive.SaddlePath.exchange_spec
+Unused Positive.SaddlePath.orbit
+Unused Positive.SaddlePath.Simple.earliest
+Unused Positive.Resolution.Wiring.path
+Unused Positive.Resolution.Wiring.swapEnds
+Unused Positive.Resolution.Wiring.turn
+Unused Positive.Resolution.flipClosed
+Unused Positive.Resolution.Built.by_walk
+Unused Positive.Resolution.Walked.bound
+Unused Positive.positive_genus_bound
+Unused DiagramBound.surface_path
+Unused DiagramBound.genus_bound
+Unused ParityComparison.Chain.boundary_eq
+Unused ParityComparison.Chain.augmentation
+Dependency checks passed.
+Source, statement, axiom and proof-dependency checks passed.

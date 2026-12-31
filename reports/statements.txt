@@ -1,0 +1,124 @@
+MarkedEnds.genus_bound {D : PD} {o : D.Orientation} {K : Knot.Link (𝓡 3) (↑(Metric.sphere 0 1)) 1}
+  {F : Set (EuclideanSpace ℝ (Fin 4))} {g : ℕ} (surface : Knot.IsSliceSurface K F g)
+  (diagram : D.IsDiagramOfSphere o K) : D.writhe o - ↑(D.numCircles (MarkedEnds.seifert o)) + 1 ≤ 2 * ↑g
+MarkedEnds.theorem_1_1 {K : MarkedEnds.Canonical.SphereKnot} {P : PD} {o : P.Orientation}
+  (diagram : P.IsDiagramOfSphere o K) :
+  (∀ (F : Set (EuclideanSpace ℝ (Fin 4))) (g : ℕ),
+      Knot.IsSliceSurface K F g → P.writhe o - ↑(P.numCircles (MarkedEnds.seifert o)) + 1 ≤ 2 * ↑g) ∧
+    (P.IsPositive o →
+      (∃ S, MarkedEnds.IsCanonical o K S) ∧
+        (∀ (S : Set ↑MarkedEnds.Canonical.Sphere),
+            MarkedEnds.IsCanonical o K S → Knot.IsSeifertSurface K S ∧ Surface.IsOfType (↑S) (Knot.sliceGenus K) 1 0) ∧
+          (∃ F, Knot.IsSliceSurface K F (Knot.sliceGenus K)) ∧
+            Knot.genus K = Knot.sliceGenus K ∧
+              2 * ↑(Knot.sliceGenus K) = P.writhe o - ↑(P.numCircles (MarkedEnds.seifert o)) + 1)
+MarkedEnds.positive_at_projection {K : MarkedEnds.Canonical.SphereKnot} {P : PD} {o : P.Orientation}
+  {D : PlaneDiagram 1} {L : MarkedEnds.Canonical.SpaceKnot} (k : Knot.Link.IsotopicB K (Knot.Link.toSphere L))
+  (mark : P.Presents o D) (d : D.IsDiagramOf L) (pos : P.IsPositive o) :
+  (∃ S, MarkedEnds.Canonical.ForProjection o D K S) ∧
+    ∀ (S : Set ↑MarkedEnds.Canonical.Sphere),
+      MarkedEnds.Canonical.ForProjection o D K S →
+        Knot.IsSeifertSurface K S ∧ Surface.IsOfType (↑S) (Knot.sliceGenus K) 1 0
+MarkedEnds.exact_iff :
+  (∀ {D : PD} {o : D.Orientation} {K : Knot.Link (𝓡 3) (↑Specification.S3) 1} {F : Set Specification.E4} {g : ℕ},
+      Knot.IsSliceSurface K F g →
+        D.IsDiagramOfSphere o K → D.writhe o - ↑(D.numCircles (MarkedEnds.seifert o)) + 1 ≤ 2 * ↑g) ↔
+    Specification.SignedBound
+SignedInputs.inputs_iff {F : Set Specification.E4} {g r : ℕ} {w : ℤ} :
+  (Specification.Embedded F ∧
+      Specification.Genus F g ∧
+        ∃ γ,
+          Specification.RegularProjection γ ∧
+            Specification.Boundary F γ ∧
+              Specification.writhe γ = w ∧ Nat.card (Specification.Circles (Specification.plane γ)) = r) ↔
+    ∃ K,
+      Knot.IsSliceSurface K F g ∧
+        ∃ P o, P.IsDiagramOfSphere o K ∧ P.writhe o = w ∧ P.numCircles (SignCheck.signState o) = r
+SurfaceCheck.filling_iff_rank {K : Knot.Link (𝓡 3) (↑(Metric.sphere 0 1)) 1} {S : Set GeometricCheck.R4} {g : ℕ} :
+  Knot.IsSliceSurface K S g ↔
+    IsCompact S ∧
+      IsConnected S ∧
+        GeometricCheck.Neat S ∧
+          (S ∩ Metric.sphere 0 1 = Set.range fun t => ↑(K.toFun 0 t)) ∧
+            SurfaceCheck.Orientable S ∧ Module.finrank ℤ (Bruschlinsky.H1 ↑S) = 2 * g
+coordinate_witness :
+  ∃ F g γ,
+    Specification.Embedded F ∧
+      Specification.Genus F g ∧
+        Specification.RegularProjection γ ∧
+          Specification.Boundary F γ ∧
+            Specification.writhe γ = 3 ∧ Nat.card (Specification.Circles (Specification.plane γ)) = 2
+def Specification.SignedBound : Prop :=
+∀ (γ : ℝ → Specification.E3),
+  Specification.RegularProjection γ →
+    ∀ (F : Set Specification.E4) (g : ℕ),
+      Specification.Embedded F → Specification.Genus F g → Specification.Boundary F γ → Specification.Conclusion γ g
+def Specification.ProperSignedBound : Prop :=
+∀ (γ : ℝ → Specification.E3),
+  Specification.RegularProjection γ →
+    ∀ (F : Set Specification.E4) (g : ℕ),
+      Specification.Proper F → Specification.Genus F g → Specification.Boundary F γ → Specification.Conclusion γ g
+def Specification.Conclusion : (ℝ → Specification.E3) → ℕ → Prop :=
+fun γ g =>
+  (Specification.crossings (Specification.plane γ)).Finite ∧
+    Finite (Specification.Circles (Specification.plane γ)) ∧
+      Specification.writhe γ - ↑(Nat.card (Specification.Circles (Specification.plane γ))) + 1 ≤ 2 * ↑g
+def MarkedEnds.Canonical.BuiltFrom : {P : PD} →
+  P.Orientation → PlaneDiagram 1 → MarkedEnds.Canonical.SphereKnot → Set ↑MarkedEnds.Canonical.Sphere → Prop :=
+fun {P} o D K S =>
+  ∃ par step l cup L H,
+    Knot.SeifertAlgorithm.IsLayout o D par step l ∧
+      D.IsProjectionOf L ∧
+        Knot.Link.carrier L =
+            (Knot.SeifertAlgorithm.layoutPicture o D par step l Knot.SeifertAlgorithm.bandModel).edge
+              Knot.SeifertAlgorithm.bandModel ∧
+          Knot.SeifertAlgorithm.IsCupSystem
+              (Knot.SeifertAlgorithm.layoutPicture o D par step l Knot.SeifertAlgorithm.bandModel).circle cup ∧
+            (ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 3)) (𝓡 3) ↑⊤ fun p => (H p.1) p.2) ∧
+              H 0 = Diffeomorph.refl (𝓡 3) ↑MarkedEnds.Canonical.Sphere ↑⊤ ∧
+                (Knot.Link.toSphere L).mapDiffeo (H 1) = K ∧
+                  S =
+                    ⇑(H 1) ''
+                      Knot.stereoInv ''
+                        (Knot.SeifertAlgorithm.layoutPicture o D par step l Knot.SeifertAlgorithm.bandModel).surface
+                          Knot.SeifertAlgorithm.bandModel cup
+MarkedEnds.genus_bound   [propext, Classical.choice, Quot.sound]
+MarkedEnds.bound_for_smoothing   [propext, Classical.choice, Quot.sound]
+MarkedEnds.positive_bound   [propext, Classical.choice, Quot.sound]
+MarkedEnds.theorem_1_1   [propext, Classical.choice, Quot.sound]
+MarkedEnds.same_resolution   [propext, Classical.choice, Quot.sound]
+MarkedEnds.Canonical.exists_for_projection   [propext, Classical.choice, Quot.sound]
+MarkedEnds.Canonical.type_and_count   [propext, Classical.choice, Quot.sound]
+MarkedEnds.positive_at_projection   [propext, Classical.choice, Quot.sound]
+MarkedEnds.canonical_minimizes   [propext, Classical.choice, Quot.sound]
+MarkedEnds.genus_of_canonical   [propext, Classical.choice, Quot.sound]
+MarkedEnds.least_attained   [propext, Classical.choice, Quot.sound]
+MarkedEnds.slice_bound   [propext, Classical.choice, Quot.sound]
+SurfaceCheck.filling_iff_rank   [propext, Classical.choice, Quot.sound]
+SurfaceCheck.neat_iff_regular   [propext, Classical.choice, Quot.sound]
+DoubleCheck.genus_iff   [propext, Classical.choice, Quot.sound]
+StatementCheck.ambient_iff   [propext, Classical.choice, Quot.sound]
+BoundaryPush.approximate   [propext, Classical.choice, Quot.sound]
+BoundaryPush.attainable   [propext, Classical.choice, Quot.sound]
+OrientationCheck.positive   [propext, Classical.choice, Quot.sound]
+OrientationCheck.boundary_frame   [propext, Classical.choice, Quot.sound]
+OrientationCheck.outside_end   [propext, Classical.choice, Quot.sound]
+SignedInputs.inputs_iff   [propext, Classical.choice, Quot.sound]
+SignedInputs.finite   [propext, Classical.choice, Quot.sound]
+SignedInputs.code_iff_signed   [propext, Classical.choice, Quot.sound]
+SignedInputs.signed_iff_proper   [propext, Classical.choice, Quot.sound]
+MarkedEnds.exact_iff   [propext, Classical.choice, Quot.sound]
+MarkedEnds.signed_bound   [propext, Classical.choice, Quot.sound]
+MarkedEnds.proper_signed_bound   [propext, Classical.choice, Quot.sound]
+MarkedEnds.proper_positive_bound   [propext, Classical.choice, Quot.sound]
+MarkedEnds.on_curve   [propext, Classical.choice, Quot.sound]
+SignCheck.signed_iff   [propext, Classical.choice, Quot.sound]
+Positive.Triple.Inspection.row_sizes   [propext, Classical.choice, Quot.sound]
+Tetrahedron.rows   [propext, Classical.choice, Quot.sound]
+Tetrahedron.circles   [propext, Classical.choice, Quot.sound]
+ParityComparison.Chain.marked_count   [propext, Classical.choice, Quot.sound]
+ParityComparison.Chain.even_fibre   [propext, Classical.choice, Quot.sound]
+ParityComparison.odd_good   [propext, Classical.choice, Quot.sound]
+joint_hypotheses_are_satisfiable   [propext, Classical.choice, Quot.sound]
+coordinate_witness   [propext, Classical.choice, Quot.sound]
+Axiom audit passed for 39 declarations.

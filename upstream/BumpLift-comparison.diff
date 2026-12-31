@@ -1,0 +1,38 @@
+--- a/Canon/Lemmas/Diagram/BumpLift.lean
++++ b/Canon/Lemmas/Diagram/BumpLift.lean
+@@ -3,7 +3,9 @@
+ -/
+ import Canon.Lemmas.Analysis.PeriodicBump
+ import Canon.Lemmas.Diagram.PlaneLift
+-import Canon.Lemmas.GaussDiagram.PlaneDiagram
++/- Adaptation of Quantum topology in Lean, copyright 2026 Anthropic PBC,
++   Apache-2.0. Keep only the needed lemma from GaussDiagram/PlaneDiagram.
++   The original two theorems below are unchanged. -/
+ 
+ /-!
+ # Lifting a plane diagram by bumps at the crossings
+@@ -25,6 +27,24 @@
+ namespace PlaneDiagram
+ 
+ variable {n : ℕ}
++
++open Set in
++/-- Two parameters in `[0, 2π)` that are the same point of a circle are equal. -/
++theorem eq_of_sameParam_of_mem_Ico {i j : Fin n} {s t : ℝ} (h : SameParam i j s t)
++    (hs : s ∈ Ico 0 (2 * Real.pi)) (ht : t ∈ Ico 0 (2 * Real.pi)) : i = j ∧ s = t := by
++  obtain ⟨hij, k, hk⟩ := h
++  refine ⟨hij, ?_⟩
++  have hpi := Real.pi_pos
++  have hk0 : k = 0 := by
++    by_contra hne
++    rcases lt_or_gt_of_ne hne with hlt | hgt
++    · have : (k : ℝ) ≤ -1 := by exact_mod_cast Int.le_sub_one_of_lt hlt
++      nlinarith [hs.1, hs.2, ht.1, ht.2]
++    · have : (1 : ℝ) ≤ k := by exact_mod_cast Int.add_one_le_of_lt hgt
++      nlinarith [hs.1, hs.2, ht.1, ht.2]
++  rw [hk0] at hk
++  simp only [Int.cast_zero, zero_mul] at hk
++  linarith
+ 
+ /-- A parameter of a crossing, shifted by a multiple of the period, is a parameter of a
+ crossing. -/

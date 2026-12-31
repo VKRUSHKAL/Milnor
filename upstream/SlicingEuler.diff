@@ -1,0 +1,108 @@
+--- a/Canon/Lemmas/Bordism/SlicingEuler.lean
++++ b/Canon/Lemmas/Bordism/SlicingEuler.lean
+@@ -1,29 +1,9 @@
+ /-
+-The Euler characteristic of a two-dimensional bordism, read off a Morse decomposition.
++Quantum topology in Lean, copyright 2026 Anthropic PBC, Apache-2.0.
++Modified for the saddle path proof. The first proof uses CutEuler.
++The remaining proofs and the four theorem statements are unchanged.
+ -/
+-import Canon.Lemmas.Bordism.CylinderSlicing
+-
+-/-!
+-# The Euler characteristic of a Morse decomposition
+-
+-Let `s` be a slicing of a Morse function adapted to a two-dimensional bordism `W` with `p`
+-incoming and `q` outgoing circles.  The operator of the slicing for the Frobenius algebra `ℚ`
+-with `ε 1 = 2` and `Δ 1 = ½ • 1 ⊗ 1` is the state sum of `W`, which multiplies the tensor
+-`1 ⊗ ⋯ ⊗ 1` by `2` to the number of components minus the sum of their genera minus `q`.
+-Comparing with the factors of the slabs gives the Euler characteristic of the surface in terms
+-of the critical points: the slabs with a critical point of index `0` or `2`, minus the slabs
+-with a critical point of index `1`, are `∑ (2 - 2 g) - p - q`, the sum over the components of
+-`W` with their genera `g`.
+-
+-## Main results
+-
+-* `BordismB.AdaptedMorseFunction.Slicing.sum_closedCount_add_add_sum_genus`: caps, splittings and
+-  genera.
+-* `BordismB.AdaptedMorseFunction.Slicing.card_index_zero_add_card_index_two_sub`: the Euler
+-  characteristic of a Morse decomposition.
+-* `BordismB.AdaptedMorseFunction.Slicing.card_index_zero_add_card_index_two_sub_of_connected`:
+-  the same for a connected bordism.
+--/
++import Canon.Lemmas.Bordism.CutEuler
+ 
+ open scoped Manifold ContDiff TensorProduct
+ open Set Function PiTensorProduct
+@@ -38,70 +18,10 @@
+   {p q : ℕ} {oin : Fin p ≃ ConnectedComponents M.carrier}
+   {oout : Fin q ≃ ConnectedComponents N.carrier} (s : f.Slicing oin oout)
+ 
+-/-- **Caps, splittings and genera.**  In a slicing of a Morse function adapted to a
+-two-dimensional bordism, the number of caps, plus the number of outgoing circles, plus the sum of
+-the genera of the components, is the number of components plus the number of slabs in which a
+-circle splits in two: the operator of the slicing for the Frobenius algebra `ℚ` with `ε 1 = 2`
+-and `Δ 1 = ½ • 1 ⊗ 1` is the state sum of the bordism. -/
+ theorem sum_closedCount_add_add_sum_genus :
+     ∑ i, s.closedCount i + q + ∑ c : ConnectedComponents W.carrier, genus W c =
+       Fintype.card (ConnectedComponents W.carrier) + ∑ i, s.splitCount i := by
+-  classical
+-  let u : Unit → ℚˣ := fun _ => Units.mk0 2 two_ne_zero
+-  let inst : Coalgebra ℚ (Unit → ℚ) := Frobenius.Diagonal.coalgebra u
+-  have hfrob : FrobeniusAlgebra ℚ (Unit → ℚ) := Frobenius.Diagonal.frobeniusAlgebra u
+-  have hone : (Pi.single () (1 : ℚ) : Unit → ℚ) = 1 := by
+-    ext
+-    simp
+-  have hcounit : ∀ r : ℚ, @CoalgebraStruct.counit ℚ (Unit → ℚ) _ _ _ inst.toCoalgebraStruct
+-      (r • (1 : Unit → ℚ)) = 2 * r := by
+-    intro r
+-    change Frobenius.Diagonal.counit u (r • (1 : Unit → ℚ)) = 2 * r
+-    rw [Frobenius.Diagonal.counit_apply]
+-    simp [u]
+-  have hcomul : @CoalgebraStruct.comul ℚ (Unit → ℚ) _ _ _ inst.toCoalgebraStruct 1 =
+-      (2⁻¹ : ℚ) • ((1 : Unit → ℚ) ⊗ₜ[ℚ] (1 : Unit → ℚ)) := by
+-    change Frobenius.Diagonal.comul u 1 = _
+-    rw [Frobenius.Diagonal.comul_apply]
+-    simp [u, hone]
+-  have hhandle : FrobeniusAlgebra.handleElement ℚ (Unit → ℚ) = (2⁻¹ : ℚ) • (1 : Unit → ℚ) := by
+-    unfold FrobeniusAlgebra.handleElement
+-    rw [hcomul, map_smul, LinearMap.mul'_apply, one_mul]
+-  have hre : ∀ {ι ι' : Type} (e : ι ≃ ι'),
+-      reindex ℚ (fun _ : ι => (Unit → ℚ)) e (tprod ℚ fun _ => 1) = tprod ℚ fun _ => 1 :=
+-    fun e => reindex_tprod e _
+-  have h1 := s.morseOperator_tprod_one ℚ (Unit → ℚ) hcomul
+-  rw [morseOperator_eq_stateSumMap genusData ℚ (Unit → ℚ) s] at h1
+-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe] at h1
+-  rw [hre, LinearEquiv.symm_apply_eq, map_smul, hre] at h1
+-  have h2 := FrobeniusAlgebra.counitPow_mul_stateSum ℚ (Unit → ℚ) W.compIn W.compOut
+-    (genusData.genus W) (fun _ => 1) (fun _ => 1)
+-  have hone' : (tprod ℚ fun _ : ConnectedComponents N.carrier => (1 : Unit → ℚ)) = 1 := rfl
+-  have h1' : FrobeniusAlgebra.stateSum ℚ (Unit → ℚ) W.compIn W.compOut (genusData.genus W)
+-      (tprod ℚ fun _ => 1) = _ := h1
+-  have hc1 : @CoalgebraStruct.counit ℚ (Unit → ℚ) _ _ _ inst.toCoalgebraStruct 1 = 2 := by
+-    have := hcounit 1
+-    rwa [one_smul, mul_one] at this
+-  rw [h1', hone', one_mul, map_smul, ← hone', FrobeniusAlgebra.counitPow_tprod,
+-    FrobeniusAlgebra.cospanForm] at h2
+-  simp only [Finset.prod_const_one, mul_one, hhandle, smul_pow, one_pow, hcounit, hc1,
+-    Finset.prod_const, Finset.card_univ, smul_eq_mul] at h2
+-  have hq : Fintype.card (ConnectedComponents N.carrier) = q := by
+-    rw [← Fintype.card_congr oout, Fintype.card_fin]
+-  have hg : ∀ c, genusData.genus W c = genus W c := fun c => rfl
+-  simp only [hg] at h2
+-  rw [hq, Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum, Finset.prod_pow_eq_pow_sum,
+-    Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, Finset.prod_pow_eq_pow_sum,
+-    inv_pow, inv_pow] at h2
+-  have h3 : (2 : ℚ) ^ (∑ i, s.closedCount i + q + ∑ c : ConnectedComponents W.carrier,
+-      genus W c) = 2 ^ (Fintype.card (ConnectedComponents W.carrier) + ∑ i, s.splitCount i) := by
+-    have hne1 : (2 : ℚ) ^ (∑ i, s.splitCount i) ≠ 0 := pow_ne_zero _ two_ne_zero
+-    have hne2 : (2 : ℚ) ^ (∑ c : ConnectedComponents W.carrier, genus W c) ≠ 0 :=
+-      pow_ne_zero _ two_ne_zero
+-    rw [pow_add, pow_add, pow_add]
+-    field_simp at h2
+-    linarith
+-  exact pow_right_injective₀ (by norm_num) (by norm_num) h3
++  exact s.geometric_caps_splits
+ 
+ /-- **A slab without critical point.**  If the Morse function has no critical point, no
+ component of a slab is closed off by a cap, no circle splits, and the two levels of the slab have

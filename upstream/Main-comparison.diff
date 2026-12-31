@@ -1,0 +1,26 @@
+--- a/Canon/Lemmas/Knot/SeifertAlgorithm/Main.lean
++++ b/Canon/Lemmas/Knot/SeifertAlgorithm/Main.lean
+@@ -3,7 +3,11 @@
+ -/
+ import Canon.Lemmas.Knot.SeifertAlgorithm.Type
+ import Canon.Lemmas.Surface.ArcChainCircle
+-import Canon.Lemmas.Knot.SpanSplit
++/- Adaptation of Quantum topology in Lean, copyright 2026 Anthropic PBC,
++   Apache-2.0. Use the direct connectedness argument from Knot/SpanSplit
++   without importing the theory of connected sums. -/
++import Canon.Lemmas.Knot.KnotCarrier
++import Canon.Lemmas.Knot.Seifert
+ 
+ /-!
+ # The Seifert surface of a Seifert picture
+@@ -44,7 +48,9 @@
+     (hL : L.carrier = S.edge M) :
+     ∃ g : ℕ, Knot.IsSeifertSurface L (S.surface M cup) ∧
+       Surface.IsOfType ↥(S.surface M cup) g 1 0 ∧ 2 * g + Fintype.card ι = Fintype.card κ + 1 := by
+-  have hconn : IsConnected (S.edge M) := hL ▸ Knot.isConnected_carrier_of_knot L
++  have hconn : IsConnected (S.edge M) := by
++    rw [← hL, Knot.carrier_eq_range_of_knot]
++    exact isConnected_range (L.contMDiff 0).continuous
+   obtain ⟨g, hg, hcount⟩ := hS.exists_isOfType_surface hcup hconn
+   refine ⟨g, Knot.IsSeifertSurface.of_isOfType hg ?_ ?_, hg, hcount⟩
+   · rintro p ⟨hp, hpL⟩

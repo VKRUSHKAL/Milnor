@@ -1,0 +1,10 @@
+Lean 4.33.1. Reading /dev/stdin.
+79378 declarations. Axioms agree with Lean Init: #[propext, Classical.choice, Quot.sound]
+All 59 stages occur in the proof and are absent from the statement alone.
+The 889 additional names in the export are recursors for referenced inductive types.
+Replaying all declarations in an empty Lean kernel environment. This may take several minutes.
+Matched 70 statements, definitions and local rules to the source reference.
+Checked MarkedEnds.theorem_1_1 with 78489 reachable declarations.
+Reached all 59 required stages in the replayed environment.
+Control passed. The same proof was rejected for w − r + 2 ≤ 2g.
+PASS. Theorem 1.1, including the smooth filling bound and the canonical surface for a positive diagram.

@@ -1,0 +1,14 @@
+mathlib            0df444a360eaa60ab8c11dca51a86af692955474  9030 files  8852 Lean
+plausible          b7eb3304aeae834b12dda98993a37f6a41f6f0bb    35 files    28 Lean
+LeanSearchClient   5f4d51b81cbd3f6b32b156bfad9056621a040404    15 files     8 Lean
+importGraph        16f02aa7642864af59f1ff0e384a015994db9118    56 files    37 Lean
+proofwidgets       4be2e3d5087eeb272cf5a8853b8f9dd025ef5957   111 files    46 Lean
+aesop              3448c0bcc5ce01b2d1546e483ec3620e32df3d0e   258 files   250 Lean
+Qq                 92c15be17b7caf78c2ad767ec40f89052d908d81    35 files    28 Lean
+batteries          4488d40d070b9700d4d5a6aa342f0d40c31b2a2d   289 files   260 Lean
+Cli                6130a47896ce867c6a4a55373441e59e565bad0f    12 files     5 Lean
+Verified 9841 files in 9 packages, with local paths for Lake.
+Compared all 9841 regular files against the pinned Git trees.
+Unbundled alias vendor/mathlib/scripts/bench/build/fake-root/bin/lean.py
+Unbundled alias vendor/mathlib/scripts/bench/size/run.py
+Unbundled alias vendor/batteries/docs/README.md

@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# Hash inventories and patches refer to the unmodified bytes.
+Canon/** -text
+upstream/** -text
